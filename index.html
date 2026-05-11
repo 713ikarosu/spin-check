@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SPIN 社会不安障害セルフチェック</title>
+<meta name="description" content="SPIN（Social Phobia Inventory）に基づく社会不安障害の自己評価Webアプリ。17項目に回答して、スコアと重症度の目安を確認できます。" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<main class="container">
+  <header class="hero">
+    <h1>SPIN セルフチェック</h1>
+    <p class="subtitle">Social Phobia Inventory（社会恐怖質問票）に基づく17項目の自己評価</p>
+  </header>
+
+  <section class="intro" id="intro">
+    <h2>このテストについて</h2>
+    <p>
+      SPIN は Connor ら (2000) によって開発された社会不安障害の重症度を測定する自己評価尺度です。
+      過去1週間を振り返り、それぞれの項目がどの程度当てはまるかを 0〜4 の5段階で選択してください。
+    </p>
+    <ul class="scale-legend">
+      <li><span class="badge">0</span> まったくない</li>
+      <li><span class="badge">1</span> 少しある</li>
+      <li><span class="badge">2</span> いくらかある</li>
+      <li><span class="badge">3</span> かなりある</li>
+      <li><span class="badge">4</span> 非常にある</li>
+    </ul>
+    <p class="disclaimer">
+      ※ このテストは自己理解のためのものであり、医学的診断に代わるものではありません。
+      気になる症状がある場合は、医療機関にご相談ください。
+    </p>
+  </section>
+
+  <form id="spin-form" novalidate>
+    <ol class="questions" id="questions"></ol>
+
+    <div class="progress" aria-live="polite">
+      <div class="progress-text">
+        回答済み: <span id="answered">0</span> / <span id="total">17</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+    </div>
+
+    <div class="actions">
+      <button type="submit" id="submit-btn" class="btn-primary" disabled>結果を見る</button>
+      <button type="button" id="reset-btn" class="btn-secondary">リセット</button>
+    </div>
+  </form>
+
+  <section class="result" id="result" hidden aria-live="polite">
+    <h2>あなたのスコア</h2>
+    <div class="score-display">
+      <div class="score-number"><span id="score-value">0</span><small> / 68</small></div>
+      <div class="score-meter">
+        <div class="score-meter-fill" id="score-meter-fill"></div>
+        <div class="score-meter-ticks">
+          <span style="left: 29.41%">20</span>
+          <span style="left: 44.12%">30</span>
+          <span style="left: 58.82%">40</span>
+          <span style="left: 73.53%">50</span>
+        </div>
+      </div>
+      <div class="severity" id="severity"></div>
+      <p class="severity-description" id="severity-description"></p>
+    </div>
+
+    <div class="result-table-wrap">
+      <h3>重症度の目安</h3>
+      <table class="result-table">
+        <thead>
+          <tr><th>スコア</th><th>判定</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>0〜20</td><td>社会不安は目立たない</td></tr>
+          <tr><td>21〜30</td><td>軽度の社会不安</td></tr>
+          <tr><td>31〜40</td><td>中等度の社会不安</td></tr>
+          <tr><td>41〜50</td><td>重度の社会不安</td></tr>
+          <tr><td>51〜68</td><td>非常に重度の社会不安</td></tr>
+        </tbody>
+      </table>
+      <p class="note">※ 一般に 19 点以上で社会不安障害の可能性が示唆されるとされています。</p>
+    </div>
+
+    <div class="actions">
+      <button type="button" id="retake-btn" class="btn-secondary">もう一度受ける</button>
+    </div>
+
+    <p class="disclaimer">
+      ※ 結果はあくまで目安です。生活に支障を感じる場合は、精神科・心療内科などの医療機関への相談をご検討ください。
+    </p>
+  </section>
+
+  <footer class="footer">
+    <p>
+      出典: Connor KM, Davidson JR, Churchill LE, Sherwood A, Foa E, Weisler RH.
+      <em>Psychometric properties of the Social Phobia Inventory (SPIN). New self-rating scale.</em>
+      Br J Psychiatry. 2000;176:379-86.
+    </p>
+  </footer>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
